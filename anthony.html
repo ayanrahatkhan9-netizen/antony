@@ -1,34 +1,187 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Full Screen Image</title>
-    <style>
-        body {
-            margin: 0;
-            text-align: center;
-            font-family: Arial, sans-serif;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-        h1 {
-            color: red;
-        }
+<title>SYSTEM OFFLINE</title>
 
-        img {
-            width: 100%;
-            height: auto;
-            display: block;
-        }
-    </style>
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#000;
+    font-family:Consolas, monospace;
+    overflow:hidden;
+}
+
+/* Scan Line */
+.scan{
+    position:fixed;
+    width:100%;
+    height:3px;
+    background:#ff003c;
+    top:0;
+    box-shadow:0 0 15px #ff003c;
+    animation:scan 3s linear infinite;
+}
+
+@keyframes scan{
+    from{
+        top:0;
+    }
+    to{
+        top:100%;
+    }
+}
+
+/* Offline Box */
+.offline-box{
+    width:90%;
+    max-width:500px;
+    text-align:center;
+    color:#ff003c;
+    border:2px solid #ff003c;
+    padding:40px;
+    border-radius:20px;
+    background:rgba(255,0,60,0.08);
+    box-shadow:
+        0 0 20px #ff003c,
+        0 0 50px #ff003c;
+    animation:pulse 1.5s infinite;
+}
+
+h1{
+    font-size:45px;
+    letter-spacing:5px;
+}
+
+p{
+    margin-top:20px;
+    font-size:22px;
+    color:white;
+}
+
+.status{
+    margin-top:25px;
+    font-size:20px;
+    color:#ff003c;
+}
+
+/* Countdown */
+.count{
+    margin-top:20px;
+    color:white;
+    font-size:18px;
+}
+
+@keyframes pulse{
+
+    0%,100%{
+        transform:scale(1);
+        opacity:1;
+    }
+
+    50%{
+        transform:scale(1.05);
+        opacity:.7;
+    }
+
+}
+
+
+/* Background Grid */
+
+body:before{
+
+content:"";
+
+position:fixed;
+
+inset:0;
+
+background:
+
+linear-gradient(#ff003c22 1px,transparent 1px),
+
+linear-gradient(90deg,#ff003c22 1px,transparent 1px);
+
+background-size:40px 40px;
+
+z-index:-1;
+
+}
+
+</style>
+
 </head>
+
 <body>
 
-    <h1>
-        Anthony Mad WhatsApp<br>
-        +52 1 56 3230 8677<br><br>
-        Hacker by Ayan
-    </h1>
 
-    <img src="aa.png" alt="Image">
+<div class="scan"></div>
+
+
+<div class="offline-box">
+
+<h1>🔴 SYSTEM OFFLINE</h1>
+
+
+<p>
+AK By Ayan Khan
+</p>
+
+
+<div class="status">
+⚠ SYSTEM MAINTENANCE MODE
+</div>
+
+
+<div class="count">
+Redirecting to Google in <span id="time">5</span>s...
+</div>
+
+
+</div>
+
+
+
+<script>
+
+let seconds = 5;
+
+let timer = document.getElementById("time");
+
+
+let countdown = setInterval(function(){
+
+seconds--;
+
+timer.innerHTML = seconds;
+
+
+if(seconds <= 0){
+
+clearInterval(countdown);
+
+window.location.href="https://www.google.com";
+
+}
+
+
+},1000);
+
+
+</script>
+
 
 </body>
 </html>
